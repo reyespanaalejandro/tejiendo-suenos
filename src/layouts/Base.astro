@@ -6,7 +6,7 @@ import '@fontsource/nunito-sans/700.css';
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
-import { whatsappUrl, MENSAJE_GENERAL } from '../lib/negocio';
+import { whatsappUrl, MENSAJE_GENERAL, GA4_ID } from '../lib/negocio';
 import { grafoNegocio } from '../lib/seo';
 
 interface Props {
@@ -21,6 +21,14 @@ interface Props {
 const { title, description, image, mensajeWa = MENSAJE_GENERAL, ld = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const grafo = { '@context': 'https://schema.org', '@graph': [...(await grafoNegocio()), ...ld] };
+// Una sola etiqueta de Google (gtag.js) sirve para Google Ads y para Google Analytics 4.
+const etiquetaGoogle = [
+  'window.dataLayer = window.dataLayer || [];',
+  'function gtag(){dataLayer.push(arguments);}',
+  "gtag('js', new Date());",
+  "gtag('config', 'AW-18592378672');",
+  GA4_ID && `gtag('config', '${GA4_ID}');`,
+].filter(Boolean).join('\n');
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -41,14 +49,9 @@ const grafo = { '@context': 'https://schema.org', '@graph': [...(await grafoNego
     <link rel="alternate" type="text/markdown" title="Resumen para asistentes de IA" href="/llms.txt" />
     <script type="application/ld+json" set:html={JSON.stringify(grafo)} />
     <slot name="head" />
-    <!-- Etiqueta de Google (Google Ads AW-18592378672) -->
+    <!-- Etiqueta de Google: Google Ads (AW-18592378672) y Google Analytics 4 (GA4_ID en src/lib/negocio.ts) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18592378672"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-18592378672');
-    </script>
+    <script is:inline set:html={etiquetaGoogle} />
   </head>
   <body>
     <Cabecera />
@@ -62,22 +65,43 @@ const grafo = { '@context': 'https://schema.org', '@graph': [...(await grafoNego
     </a>
 
     <script>
-      // Medición de conversiones de Google Ads:
+      // Medición de clics importantes.
+      // Google Ads (conversiones):
       // - "Clic en WhatsApp": cualquier enlace con data-wa o que vaya a wa.me
       // - "Clic en Cómo llegar": cualquier enlace a Google Maps
+      // Google Analytics 4 (eventos, con detalles para los informes):
+      // - contacto_whatsapp: origen (botón), linea (detal o mayor) y, en la ficha, producto y valor del pedido
+      // - como_llegar: tienda (Santafé o Bulevar Niza)
+      // - llamada: enlaces tel:
       const CONV_WHATSAPP = 'AW-18592378672/DCghCO3woL4dELDexKFF';
       const CONV_COMO_LLEGAR = 'AW-18592378672/kf3gCL68pr4dELDexKFF';
+      const linea = (origen = '') =>
+        location.pathname.startsWith('/pijamas-al-por-mayor') || origen.includes('mayor') ? 'mayor' : 'detal';
+      const tienda = (href: string) => {
+        const h = decodeURIComponent(href).toLowerCase();
+        return h.includes('niza') ? 'Bulevar Niza' : h.includes('santaf') ? 'Santafé' : 'sin identificar';
+      };
       document.addEventListener('click', (e) => {
         const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
         if (!a) return;
         const w = window as unknown as { gtag?: (...x: unknown[]) => void };
         if (a.dataset.wa !== undefined || a.href.includes('wa.me/')) {
           if (a.getAttribute('aria-disabled') === 'true') return;
+          const origen = a.dataset.wa || 'enlace';
+          const valor = Number(a.dataset.valor) || 0;
           w.gtag?.('event', 'conversion', { send_to: CONV_WHATSAPP });
-          w.gtag?.('event', 'contacto_whatsapp', { origen: a.dataset.wa || 'enlace', pagina: location.pathname });
+          w.gtag?.('event', 'contacto_whatsapp', {
+            origen,
+            linea: linea(origen),
+            pagina: location.pathname,
+            ...(a.dataset.producto && { producto: a.dataset.producto, prendas: Number(a.dataset.prendas) || 0 }),
+            ...(valor > 0 && { value: valor, currency: 'COP' }),
+          });
         } else if (/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(a.href)) {
           w.gtag?.('event', 'conversion', { send_to: CONV_COMO_LLEGAR });
-          w.gtag?.('event', 'como_llegar', { pagina: location.pathname });
+          w.gtag?.('event', 'como_llegar', { tienda: tienda(a.href), linea: linea(), pagina: location.pathname });
+        } else if (a.protocol === 'tel:') {
+          w.gtag?.('event', 'llamada', { linea: linea(), pagina: location.pathname });
         }
       });
     </script>

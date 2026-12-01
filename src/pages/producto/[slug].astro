@@ -156,6 +156,10 @@ const ld = [
       cuentaEl.textContent = `${total} ${total === 1 ? 'prenda' : 'prendas'}`;
       totalEl.textContent = precio ? fmt(valor) : 'Precio por confirmar';
       enviar.setAttribute('aria-disabled', String(total === 0));
+      // Para Google Analytics: qué producto, cuántas prendas y el valor del pedido.
+      enviar.dataset.producto = form.dataset.producto;
+      enviar.dataset.prendas = String(total);
+      enviar.dataset.valor = String(precio ? valor : 0);
       const lineas = [`Hola, Tejiendo Sueños. Quiero pedir la pijama *${form.dataset.producto}*:`];
       pedido.forEach((it) => lineas.push(`• ${it.n} × ${it.grupo}, talla ${it.talla}`));
       if (precio) lineas.push(mixto ? `Total: ${fmt(valor)} (adulto ${fmt(precio)}, niño ${fmt(precioNino)})` : `Total: ${fmt(valor)} (${fmt(precio)} ${form.dataset.unidad})`);

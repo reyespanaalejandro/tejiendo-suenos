@@ -288,7 +288,7 @@ const ld = [
       ].filter(Boolean);
       const g = (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag;
       g?.('event', 'conversion', { send_to: 'AW-18592378672/DCghCO3woL4dELDexKFF' });
-      g?.('event', 'contacto_whatsapp', { origen: 'formulario-mayor' });
+      g?.('event', 'contacto_whatsapp', { origen: 'formulario-mayor', linea: 'mayor', pagina: location.pathname, tipo_negocio: v('tipo'), ciudad: v('ciudad') });
       window.open(`https://wa.me/${form.dataset.waNumber}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
     });
   </script>

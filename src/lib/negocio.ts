@@ -1,6 +1,10 @@
 // Datos del negocio: la ÚNICA fuente. Si algo cambia, se cambia aquí.
 //  
 
+// Google Analytics 4: ID de medición de la propiedad (empieza por "G-").
+// Mientras esté vacío, la web solo carga la etiqueta de Google Ads.
+export const GA4_ID = '';
+
 export const NEGOCIO = {
   nombre: 'Tejiendo Sueños',
   whatsapp: '573059399326',
