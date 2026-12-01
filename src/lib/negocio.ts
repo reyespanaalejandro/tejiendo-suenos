@@ -2,8 +2,8 @@
 //  
 
 // Google Analytics 4: ID de medición de la propiedad (empieza por "G-").
-// Mientras esté vacío, la web solo carga la etiqueta de Google Ads.
-export const GA4_ID = '';
+// Propiedad "Tejiendo Sueños – Web" (cuenta de Analytics de Alejandro). Si queda vacío, solo carga Google Ads.
+export const GA4_ID = 'G-8Z21Y43BVL';
 
 export const NEGOCIO = {
   nombre: 'Tejiendo Sueños',
