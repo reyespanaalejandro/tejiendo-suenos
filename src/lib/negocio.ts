@@ -1,6 +1,10 @@
 // Datos del negocio: la ÚNICA fuente. Si algo cambia, se cambia aquí.
 //  
 
+// Google Analytics 4: ID de medición de la propiedad (empieza por "G-").
+// Propiedad "Tejiendo Sueños – Web" (cuenta de Analytics de Alejandro). Si queda vacío, solo carga Google Ads.
+export const GA4_ID = 'G-8Z21Y43BVL';
+
 export const NEGOCIO = {
   nombre: 'Tejiendo Sueños',
   whatsapp: '573059399326',

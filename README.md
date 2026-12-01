@@ -16,6 +16,19 @@ Sitio de Tejiendo Sueños, fábrica de pijamas en Bogotá. Hecho con [Astro](htt
 - `src/components/Logo.astro` y `src/assets/logo-tejiendo-suenos.png`: logo oficial.
 - `src/styles/global.css`: colores, tipografías y botones.
 
+## Medición (Google Ads y Google Analytics 4)
+Una sola etiqueta de Google en `src/layouts/Base.astro` sirve para las dos herramientas. El ID de GA4 (`G-…`) va en `GA4_ID`, en `src/lib/negocio.ts`.
+
+| Evento GA4 | Cuándo se dispara | Detalles que envía |
+|---|---|---|
+| `contacto_whatsapp` | Clic en cualquier botón o enlace de WhatsApp, y envío del formulario por mayor | `origen` (qué botón), `linea` (detal o mayor), `pagina`; en la ficha de producto también `producto`, `prendas` y el valor del pedido (`value`, en COP); en el formulario por mayor `tipo_negocio` y `ciudad` |
+| `como_llegar` | Clic en un enlace a Google Maps | `tienda` (Santafé o Bulevar Niza), `linea`, `pagina` |
+| `llamada` | Clic en un enlace `tel:` | `linea`, `pagina` |
+
+En GA4 hay que marcar `contacto_whatsapp` y `como_llegar` como **eventos clave** y crear las dimensiones personalizadas (alcance: evento) `origen`, `linea`, `tienda`, `producto`, `tipo_negocio` y `ciudad`, y la métrica personalizada `prendas`.
+
+Las conversiones de Google Ads ("Clic en WhatsApp" y "Clic en Cómo llegar") se envían aparte, con su propia etiqueta de conversión, y no dependen de GA4.
+
 ## Trabajar en local
 ```sh
 npm install
@@ -33,5 +46,4 @@ Configuración: framework **Astro**, comando `npm run build`, carpeta de salida 
 - [ ] Fotos de las navideñas Capibaras, Osos Polares y Gatitos (con las modelos de las sesiones).
 - [ ] Medidas en centímetros para la guía de tallas (Rocío la está haciendo).
 - [ ] Foto de las medias térmicas y de las futboleras (sin escudos en primer plano).
-- [ ] Instalar GA4 y la etiqueta de Google Ads (el evento `contacto_whatsapp_mayor` ya se dispara en cada clic a WhatsApp).
 - [x] Dominio: pijamastejiendosuenos.com (Cloudflare).
