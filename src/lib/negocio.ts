@@ -20,6 +20,10 @@ export const NEGOCIO = {
       local: 'Local 3-110, Plaza Ecuador',
       direccion: 'Cl. 185 #45-03',
       zona: 'Norte de Bogotá',
+      // Para la página "Tienda de pijamas cerca de ti": a quién le queda cerca y el mapa.
+      referencia: 'Calle 185 con Autopista Norte',
+      cercaDe: ['Usaquén', 'Toberín', 'Calle 170', 'Mirandela', 'Britalia', 'Autopista Norte', 'Chía'],
+      mapaEmbed: 'https://www.google.com/maps?q=Pijamas+Tejiendo+Sue%C3%B1os+Centro+Comercial+Santaf%C3%A9+Bogot%C3%A1&output=embed',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pijamas+Tejiendo+Sue%C3%B1os+Centro+comercial+Santaf%C3%A9&query_place_id=ChIJ9c2eRkaFP44RcOuUA9fspoQ',
       horario: [
         { dias: 'Lunes a jueves', horas: '10:30 a. m. – 8:00 p. m.' },
@@ -41,6 +45,9 @@ export const NEGOCIO = {
       local: 'Local 163',
       direccion: 'Cl. 127D #58-99',
       zona: 'Suba, Bogotá',
+      referencia: 'Calle 127 con Avenida Suba',
+      cercaDe: ['Niza', 'Suba', 'Colina Campestre', 'Calle 127', 'Córdoba', 'Pasadena', 'Prado Veraniego'],
+      mapaEmbed: 'https://www.google.com/maps?q=Pijamas+Tejiendo+Sue%C3%B1os+Centro+Comercial+Bulevar+Niza+Bogot%C3%A1&output=embed',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pijamas+Tejiendo+Sue%C3%B1os+Centro+Comercial+Bulevar+Niza',
       horario: [
         { dias: 'Lunes a jueves', horas: '10:30 a. m. – 7:30 p. m.' },
