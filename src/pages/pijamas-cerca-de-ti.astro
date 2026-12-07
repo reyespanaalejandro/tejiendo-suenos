@@ -1,0 +1,239 @@
+---
+// Página de aterrizaje para quien busca "pijamas cerca de mí" (Google Ads y Google Maps).
+// La campaña cubre toda Bogotá, así que la cercanía se explica con las dos tiendas del norte
+// y las zonas a las que les queda cerca cada una. Además vende: productos, ventajas y fotos reales.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Sellos from '../components/Sellos.astro';
+import Resenas from '../components/Resenas.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import { RESENAS, RESUMEN_GOOGLE } from '../lib/resenas';
+import { PRODUCTOS, foto, pesos } from '../lib/catalogo';
+import { NEGOCIO, ENVIOS, whatsappUrl } from '../lib/negocio';
+import { migas, idTienda } from '../lib/seo';
+
+const MENSAJE_VISITA = 'Hola, Tejiendo Sueños. Quiero visitar una de sus tiendas. ¿Me ayudan?';
+const mensajeTienda = (nombre: string) => `Hola, Tejiendo Sueños. Quiero ir a la tienda de ${nombre}. ¿Tienen disponible…?`;
+
+// Una muestra de lo que se encuentra en la tienda: una pijama de cada línea principal.
+const MUESTRA = [
+  'familiar-tortugas', 'navidad-reno-bufanda', 'pareja-gris-cuadros', 'ejecutiva-azul',
+  'nautica', 'infantil-arcoiris', 'superheroes-spiderman', 'pantuflas-perrito',
+];
+const muestra = MUESTRA.map((s) => PRODUCTOS.find((p) => p.slug === s)).filter((p) => p !== undefined);
+
+// Reseñas que hablan de la atención, el lugar y la calidad.
+const resenas = [3, 8, 11, 1, 5, 7].map((i) => RESENAS[i]);
+
+const VENTAJAS = [
+  { t: 'Telas de calidad', d: 'Polialgodón colombiano con sello TEKS: suave desde la primera noche, hipoalergénico, y no se estira ni se encoge.' },
+  { t: 'Salen más baratas', d: `Duran años. Una pijama de adulto de ${pesos(130000)} usada 5 años te cuesta ${pesos(26000)} al año. Tenemos clientes con pijamas de 8 años en buen estado.` },
+  { t: 'Diseños propios y bonitos', d: 'Los diseñamos nosotros: tiernos, alegres y en todas las tallas, para que papá, mamá y los niños vayan iguales.' },
+  { t: 'Bien hechas, sin imperfecciones', d: 'Costuras de seguridad con garantía de por vida y tintas sin plomo. Cada prenda se revisa a mano y los hilos sueltos se cortan uno por uno.' },
+  { t: 'Te consentimos', d: 'Te atendemos con calma, te ayudamos a escoger la talla de cada uno y te puedes medir la pijama antes de llevarla.' },
+];
+
+const FOTOS_TIENDAS = [
+  { f: 'tienda-pijamas-centro-comercial-santafe-pijamas-familiares', alt: 'Pijamas familiares exhibidas en la tienda Tejiendo Sueños del Centro Comercial Santafé' },
+  { f: 'tienda-pijamas-bulevar-niza-interior', alt: 'Interior de la tienda de pijamas Tejiendo Sueños en el Centro Comercial Bulevar Niza' },
+  { f: 'tienda-pijamas-centro-comercial-santafe-pantuflas', alt: 'Pantuflas peluditas de animales en la tienda Tejiendo Sueños de Santafé' },
+  { f: 'tienda-pijamas-bulevar-niza-vitrina-familiar', alt: 'Vitrina con pijamas familiares en la tienda Tejiendo Sueños de Bulevar Niza' },
+  { f: 'tienda-pijamas-centro-comercial-santafe-interior', alt: 'Interior de la tienda de pijamas Tejiendo Sueños en el Centro Comercial Santafé' },
+  { f: 'tienda-pijamas-bulevar-niza-mostrador', alt: 'Mostrador de atención de la tienda Tejiendo Sueños en Bulevar Niza' },
+];
+
+const promedio = RESUMEN_GOOGLE.promedio.toLocaleString('es-CO', { minimumFractionDigits: 1 });
+
+const ld = [
+  migas([{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Tiendas cerca de ti', ruta: '/pijamas-cerca-de-ti' }]),
+  {
+    '@type': 'WebPage',
+    url: 'https://pijamastejiendosuenos.com/pijamas-cerca-de-ti',
+    name: 'Tienda de pijamas cerca de ti en Bogotá',
+    about: NEGOCIO.tiendas.map((t) => ({ '@id': idTienda(t.id) })),
+  },
+];
+---
+<Base
+  title="Tienda de pijamas cerca de ti en Bogotá | Tejiendo Sueños"
+  description="Dos tiendas de pijamas en el norte de Bogotá: Centro Comercial Santafé (Calle 185) y Bulevar Niza (Calle 127). Pijamas familiares, navideñas, de pareja y pantuflas. Abiertas todos los días."
+  mensajeWa={MENSAJE_VISITA}
+  ld={ld}
+>
+  <section class="hero-cerca">
+    <div class="contenedor hero-grid">
+      <div>
+        <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / Tiendas cerca de ti</nav>
+        <span class="antetitulo">2 tiendas en el norte de Bogotá · Abiertas todos los días</span>
+        <h1>Tienda de pijamas cerca de ti en Bogotá</h1>
+        <p class="hero-sub">Ven a tocar la tela y a medirte la pijama. Te esperamos en el Centro Comercial Santafé y en Bulevar Niza, con pijamas para toda la familia hechas en nuestra fábrica de Bogotá.</p>
+        <p class="elige">¿Cuál te queda más cerca?</p>
+        <div class="atajos">
+          {NEGOCIO.tiendas.map((t) => (
+            <a class="atajo" href={`#tienda-${t.id}`}>
+              <strong>{t.nombre}</strong>
+              <span>{t.referencia}</span>
+            </a>
+          ))}
+        </div>
+        <p class="hero-google"><span aria-hidden="true">★★★★★</span> <strong>{promedio}</strong> en Google · {RESUMEN_GOOGLE.total} opiniones de nuestras dos tiendas</p>
+      </div>
+      <div class="hero-foto">
+        <Picture src={foto('tienda-pijamas-centro-comercial-santafe-pijamas-familiares')} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1300]} sizes="(min-width: 960px) 560px, 100vw" alt="Tienda de pijamas Tejiendo Sueños en el Centro Comercial Santafé, con pijamas familiares exhibidas" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion tiendas-cerca" id="tiendas">
+    <div class="contenedor">
+      <span class="antetitulo">Nuestras tiendas</span>
+      <h2>Dos tiendas cerca de ti en el norte de Bogotá</h2>
+      <p class="intro">Escoge la que te quede más cerca. Las dos tienen todos los diseños y las tallas, y te atendemos con el mismo cariño.</p>
+
+      <div class="tiendas-lista">
+        {NEGOCIO.tiendas.map((t) => (
+          <article class="tienda-cerca" id={`tienda-${t.id}`}>
+            <div class="tienda-info">
+              <Picture class="tienda-foto" src={foto(t.foto)} formats={['avif']} fallbackFormat="webp" widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 92vw" alt={t.fotoAlt} loading="lazy" />
+              <h3>Tienda {t.nombre}</h3>
+              <p class="lugar"><strong>{t.centroComercial}</strong><br />{t.local} · {t.direccion}<br />{t.referencia}</p>
+              <div class="cerca">
+                <p class="cerca-titulo">Te queda cerca si vives o trabajas en:</p>
+                <ul>{t.cercaDe.map((z) => <li>{z}</li>)}</ul>
+              </div>
+              <ul class="horario">{t.horario.map((h) => <li><span>{h.dias}</span><span>{h.horas}</span></li>)}</ul>
+              <div class="tienda-botones">
+                <a class="boton boton-primario" href={t.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+                <a class="boton boton-wa" href={whatsappUrl(mensajeTienda(t.nombre))} data-wa={`cerca-${t.id}`} target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+            <div class="tienda-mapa">
+              <iframe src={t.mapaEmbed} title={`Mapa de la tienda Tejiendo Sueños en el ${t.centroComercial}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="lejos">
+        <h3>¿Vives en otra parte de Bogotá?</h3>
+        <p>{ENVIOS.bogota}</p>
+        <p>Y si estás fuera de Bogotá: {ENVIOS.nacional.charAt(0).toLowerCase() + ENVIOS.nacional.slice(1)}</p>
+        <a class="boton boton-wa" href={whatsappUrl('Hola, Tejiendo Sueños. Quiero que me envíen una pijama a domicilio.')} data-wa="cerca-domicilio" target="_blank" rel="noopener">Pedir a domicilio por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion ventajas">
+    <div class="contenedor">
+      <span class="antetitulo">Por qué vale la pena venir</span>
+      <h2>Pijamas que se sienten distintas desde que las tocas</h2>
+      <p class="intro">Somos fábrica: hacemos cada pijama en Bogotá, desde {NEGOCIO.fabricaDesde}, y la vendemos directo en nuestras tiendas.</p>
+      <ul class="ventajas-lista">
+        {VENTAJAS.map((v) => <li><strong>{v.t}</strong><span>{v.d}</span></li>)}
+      </ul>
+      <div class="sellos-cerca"><Sellos /></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="antetitulo">Lo que vas a encontrar</span>
+      <h2>Algunas de las pijamas que te esperan en la tienda</h2>
+      <p class="intro">Familiares, navideñas, de pareja, para dama, caballero y niños, batas y pantuflas. Los precios son por persona y son los mismos en la tienda, por WhatsApp y en esta página.</p>
+      <div class="rejilla-productos muestra">
+        {muestra.map((p) => <TarjetaProducto p={p} />)}
+      </div>
+      <p class="ver-todo"><a class="boton boton-borde" href="/tienda">Ver todas las pijamas</a></p>
+    </div>
+  </section>
+
+  <section class="seccion fotos-tiendas">
+    <div class="contenedor">
+      <span class="antetitulo">Así son nuestras tiendas</span>
+      <h2>Un lugar bonito para escoger con calma</h2>
+      <div class="galeria">
+        {FOTOS_TIENDAS.map((x) => (
+          <Picture src={foto(x.f)} formats={['avif']} fallbackFormat="webp" widths={[360, 560, 800]} sizes="(min-width: 900px) 31vw, 46vw" alt={x.alt} loading="lazy" />
+        ))}
+      </div>
+      <p class="historia">Detrás de cada pijama hay una familia: Tejiendo Sueños nació en el apartamento de Rocío, su fundadora, y hoy es una fábrica donde madres cabeza de familia cosen cada prenda. <a href="/nosotros">Conoce nuestra historia</a>.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor"><Resenas resenas={resenas} titulo="Lo que dicen quienes ya nos visitaron" /></div>
+  </section>
+
+  <section class="seccion cierre">
+    <div class="contenedor cierre-caja">
+      <h2>Te esperamos en la tienda más cercana</h2>
+      <p>Si quieres, escríbenos antes y te confirmamos si tenemos tu diseño y tus tallas en esa tienda.</p>
+      <div class="cierre-botones">
+        {NEGOCIO.tiendas.map((t) => (
+          <a class="boton boton-claro" href={t.mapsUrl} target="_blank" rel="noopener">Cómo llegar a {t.nombre}</a>
+        ))}
+        <a class="boton boton-wa" href={whatsappUrl(MENSAJE_VISITA)} data-wa="cerca-cierre" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-cerca { background: radial-gradient(1100px 480px at 85% 0%, var(--lila-2), transparent 60%), var(--lila); padding: clamp(28px, 5vw, 64px) 0; }
+  .hero-grid { display: grid; gap: 2rem; align-items: center; }
+  .hero-cerca h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); text-wrap: balance; }
+  .hero-sub { font-size: 1.15rem; color: var(--texto-suave); max-width: 560px; }
+  .elige { font-weight: 700; color: var(--ciruela); margin: 1.4rem 0 .6rem; }
+  .atajos { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; max-width: 520px; }
+  .atajo { display: flex; flex-direction: column; gap: .15rem; padding: .9rem 1rem; background: #fff; border: 2px solid var(--borde); border-radius: 16px; text-decoration: none; color: var(--texto-suave); font-size: .92rem; }
+  .atajo strong { font-family: var(--f-titulo); color: var(--magenta); font-size: 1.25rem; line-height: 1.2; }
+  .atajo:hover { border-color: var(--magenta); }
+  .hero-google { margin-top: 1.2rem; color: var(--texto-suave); }
+  .hero-google span { color: #f5a623; }
+  .hero-foto :global(img) { border-radius: 28px 28px 120px 28px; box-shadow: var(--sombra); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; } }
+
+  .tiendas-cerca { background: #fff; }
+  .tiendas-lista { display: grid; gap: 1.6rem; margin-top: 1.8rem; }
+  .tienda-cerca { display: grid; gap: 1.2rem; background: var(--lila); border-radius: var(--radio); padding: clamp(1rem, 3vw, 1.8rem); scroll-margin-top: 90px; }
+  .tienda-info { display: flex; flex-direction: column; gap: .8rem; }
+  .tienda-info :global(.tienda-foto) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
+  .tienda-info h3 { margin: 0; color: var(--magenta); font-size: 1.5rem; }
+  .lugar { margin: 0; color: var(--texto-suave); }
+  .lugar strong { color: var(--ciruela); }
+  .cerca-titulo { margin: 0 0 .4rem; font-weight: 700; color: var(--ciruela); }
+  .cerca ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .cerca li { background: #fff; border: 1px solid var(--borde); border-radius: 999px; padding: .25rem .75rem; font-size: .92rem; }
+  .horario { list-style: none; padding: 0; margin: 0; font-variant-numeric: tabular-nums; font-size: .95rem; }
+  .horario li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed var(--borde); }
+  .horario li span:first-child { font-weight: 700; }
+  .tienda-botones { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .tienda-mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; border-radius: 14px; background: #eee; display: block; }
+  @media (min-width: 900px) { .tienda-cerca { grid-template-columns: 1fr 1fr; } }
+  .lejos { margin-top: 2rem; padding: 1.5rem; border: 2px dashed var(--borde); border-radius: var(--radio); max-width: 820px; }
+  .lejos h3 { margin-top: 0; color: var(--ciruela); }
+  .lejos p { color: var(--texto-suave); }
+
+  .ventajas-lista { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: 1rem; }
+  .ventajas-lista li { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.3rem; display: flex; flex-direction: column; gap: .4rem; }
+  .ventajas-lista strong { font-family: var(--f-titulo); color: var(--magenta); font-size: 1.3rem; line-height: 1.2; }
+  .ventajas-lista span { color: var(--texto-suave); }
+  @media (min-width: 720px) { .ventajas-lista { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .ventajas-lista { grid-template-columns: repeat(3, 1fr); } }
+  .sellos-cerca { margin-top: 2rem; }
+
+  .muestra { margin-top: 1.8rem; }
+  @media (min-width: 900px) { .muestra { grid-template-columns: repeat(4, 1fr); } }
+  .ver-todo { margin-top: 2rem; text-align: center; }
+
+  .fotos-tiendas { background: #fff; }
+  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-top: 1.6rem; }
+  .galeria :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+  @media (min-width: 900px) { .galeria { grid-template-columns: repeat(3, 1fr); } }
+  .historia { margin-top: 1.6rem; max-width: 720px; color: var(--texto-suave); font-size: 1.08rem; }
+
+  .cierre-caja { background: var(--ciruela); color: #fff; border-radius: var(--radio); padding: clamp(1.6rem, 5vw, 3rem); text-align: center; }
+  .cierre-caja h2 { color: #fff; }
+  .cierre-caja p { color: rgba(255, 255, 255, .85); max-width: 560px; margin-inline: auto; }
+  .cierre-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.4rem; }
+</style>

@@ -5,7 +5,7 @@ import { SITIO } from '../lib/seo';
 
 const paginas = [
   '/', '/tienda', ...LINEAS.map((l) => `/${l.slug}`), '/pijamas-personalizadas', '/por-que-tejiendo-suenos',
-  '/preguntas-frecuentes', '/guia-de-tallas', '/envios-cambios-y-garantia', '/nosotros', '/contacto', '/pijamas-al-por-mayor',
+  '/preguntas-frecuentes', '/guia-de-tallas', '/envios-cambios-y-garantia', '/nosotros', '/contacto', '/pijamas-cerca-de-ti', '/pijamas-al-por-mayor',
   ...PRODUCTOS.map((p) => `/producto/${p.slug}`),
 ];
 
