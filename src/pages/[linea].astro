@@ -4,9 +4,10 @@ import Base from '../layouts/Base.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
 import Sellos from '../components/Sellos.astro';
 import SinFoto from '../components/SinFoto.astro';
-import { whatsappUrl } from '../lib/negocio';
+import Tiendas from '../components/Tiendas.astro';
+import { whatsappUrl, ENVIOS } from '../lib/negocio';
 import { LINEAS, productosDe, foto, type Linea } from '../lib/catalogo';
-import { listaProductos, migas } from '../lib/seo';
+import { listaProductos, migas, faqLd } from '../lib/seo';
 
 export function getStaticPaths() {
   return LINEAS.map((l) => ({ params: { linea: l.slug }, props: { l } }));
@@ -14,12 +15,17 @@ export function getStaticPaths() {
 const { l } = Astro.props as { l: Linea };
 const productos = productosDe(l.slug);
 const esFutbol = l.slug === 'pijamas-futboleras';
+// Si la línea tiene un grupo destacado (por ejemplo "Pijamas para niñas"), va primero y el resto después.
+const destacados = l.destacados ? productos.filter((p) => l.destacados!.productos.includes(p.slug)) : [];
+const resto = productos.filter((p) => !destacados.includes(p));
+const msgLinea = `Hola, Tejiendo Sueños. Quiero información sobre la sección ${l.nombre} de la página.`;
 const ld = [
   listaProductos(l.titulo, productos),
   migas([{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Tienda', ruta: '/tienda' }, { nombre: l.nombre, ruta: `/${l.slug}` }]),
+  ...(l.preguntas ? [faqLd(l.preguntas)] : []),
 ];
 ---
-<Base ld={ld} title={l.seoTitle} description={l.descripcion}>
+<Base ld={ld} title={l.seoTitle} description={l.descripcion} mensajeWa={msgLinea}>
   <section class="pagina-cabeza">
     <div class="contenedor cabeza-grid">
       <div>
@@ -35,9 +41,19 @@ const ld = [
 
   <section class="seccion">
     <div class="contenedor">
-      <p class="conteo">{productos.length} {productos.length === 1 ? 'diseño' : 'diseños'}</p>
+      {destacados.length > 0 && (
+        <div class="destacados">
+          <h2>{l.destacados!.titulo}</h2>
+          <p>{l.destacados!.texto}</p>
+          <div class="rejilla-productos">
+            {destacados.map((p) => <TarjetaProducto p={p} prioridad />)}
+          </div>
+          <h2 class="mt">{l.destacados!.tituloResto}</h2>
+        </div>
+      )}
+      <p class="conteo">{resto.length} {resto.length === 1 ? 'diseño' : 'diseños'}</p>
       <div class="rejilla-productos">
-        {productos.map((p, i) => <TarjetaProducto p={p} prioridad={i < 4} />)}
+        {resto.map((p, i) => <TarjetaProducto p={p} prioridad={!destacados.length && i < 4} />)}
       </div>
       {esFutbol && (
         <div class="futbol">
@@ -48,6 +64,38 @@ const ld = [
       <div class="sellos-wrap"><Sellos /></div>
     </div>
   </section>
+
+  {l.bloque && (
+    <section class="seccion seccion-suave">
+      <div class="contenedor prosa">
+        <h2>{l.bloque.titulo}</h2>
+        {l.bloque.parrafos.map((t) => <p>{t}</p>)}
+      </div>
+    </section>
+  )}
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2>Cómo comprar tu pijama</h2>
+      <ol class="pasos">
+        <li><strong>En la tienda:</strong> ven a vernos en Bogotá, al Centro Comercial Santafé o al Centro Comercial Bulevar Niza. Allí las tocas, te las mides y te ayudamos con las tallas.</li>
+        <li><strong>Por WhatsApp:</strong> escríbenos el diseño y las tallas. En Bogotá: {ENVIOS.corto[0].d.toLowerCase()}. A toda Colombia con pago contraentrega.</li>
+      </ol>
+      <a class="boton boton-wa" href={whatsappUrl(msgLinea)} data-wa={`linea-${l.slug}`} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+
+      <h2 class="mt">Nuestras tiendas de pijamas en Bogotá</h2>
+      <Tiendas compacto />
+    </div>
+  </section>
+
+  {l.preguntas && (
+    <section class="seccion seccion-suave">
+      <div class="contenedor prosa">
+        <h2>Preguntas frecuentes</h2>
+        {l.preguntas.map((p) => <details><summary>{p.q}</summary><p>{p.a}</p></details>)}
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -62,4 +110,11 @@ const ld = [
   .futbol p { margin: 0; }
   .cabeza-foto :global(.sin-foto) { border-radius: 28px 28px 28px 100px; aspect-ratio: 4 / 3; }
   .sellos-wrap { margin-top: 2rem; }
+  .destacados > p { color: var(--texto-suave); max-width: 700px; margin-bottom: 1.2rem; }
+  .mt { margin-top: 2.6rem; }
+  .seccion-suave { background: var(--lila); }
+  .pasos { display: grid; gap: .8rem; padding-left: 1.3rem; max-width: 760px; margin-bottom: 1.4rem; }
+  details { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .7rem; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: .6rem 0 0; }
 </style>
