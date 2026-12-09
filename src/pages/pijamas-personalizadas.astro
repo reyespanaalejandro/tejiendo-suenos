@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { foto } from '../lib/catalogo';
 import { whatsappUrl } from '../lib/negocio';
+import Tiendas from '../components/Tiendas.astro';
+import { faqLd } from '../lib/seo';
 
 const msg = 'Hola, Tejiendo Sueños. Quiero una pijama personalizada. Les cuento mi idea:';
 const opciones = [
@@ -11,13 +13,18 @@ const opciones = [
   { t: 'Tallas grandes a la medida', d: 'Si te cuesta encontrar tu talla, te hacemos la pijama a tus medidas, con el diseño que te guste.' },
   { t: 'Con tu diseño', d: 'Si tienes una idea, nuestro diseñador la convierte en un estampado para tu pijama.' },
 ];
+const preguntas = [
+  { q: '¿Cuánto se demora una pijama personalizada?', a: 'Si personalizamos una pijama que ya tenemos (por ejemplo, con nombres), está lista en 2 a 3 días hábiles. Un diseño hecho desde cero toma más tiempo: te damos la fecha exacta en la propuesta.' },
+  { q: '¿Cuánto cuesta una pijama personalizada?', a: 'Depende de lo que quieras personalizar y de cuántas pijamas sean. Cuéntanos tu idea por WhatsApp y te enviamos la propuesta con el precio, sin compromiso.' },
+  { q: '¿Dónde puedo ver las pijamas antes de personalizarlas?', a: 'En nuestras tiendas de Bogotá: Centro Comercial Santafé (Calle 185) y Centro Comercial Bulevar Niza (Calle 127 con Avenida Suba).' },
+];
 ---
-<Base title="Pijamas personalizadas con nombre en Bogotá | Tejiendo Sueños" description="Pijamas personalizadas con nombres, iniciales o tu diseño. Para eventos, pijamadas, regalos y tallas grandes a la medida. Hechas en nuestra fábrica en Bogotá." mensajeWa={msg}>
+<Base title="Pijamas personalizadas con nombre en Bogotá | Tejiendo Sueños" description="Pijamas personalizadas con nombres, iniciales o tu diseño. Para eventos, pijamadas, regalos y tallas grandes a la medida. Hechas en nuestra fábrica en Bogotá." mensajeWa={msg} ld={[faqLd(preguntas)]}>
   <section class="pagina-cabeza">
     <div class="contenedor cab">
       <div>
         <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / Personalizadas</nav>
-        <h1>Pijamas personalizadas para tu familia o tu evento</h1>
+        <h1>Pijamas personalizadas en Bogotá, para tu familia o tu evento</h1>
         <p>Como somos fábrica, podemos hacer la pijama a tu manera. Cuéntanos tu idea por WhatsApp y te decimos cómo, cuánto cuesta y cuándo está lista.</p>
         <a class="boton boton-wa" href={whatsappUrl(msg)} data-wa="personalizadas" target="_blank" rel="noopener">Contar mi idea</a>
       </div>
@@ -39,6 +46,15 @@ const opciones = [
         <li><strong>La fabricamos</strong> en nuestro taller en Bogotá. Un personalizado sobre una pijama que ya tenemos está en 2 a 3 días hábiles. Si es un diseño hecho desde cero, toma más tiempo: te confirmamos la fecha exacta en la propuesta.</li>
       </ol>
       <p class="pendiente-nota">El valor depende de lo que quieras personalizar y de cuántas pijamas sean: te lo damos en la propuesta, sin compromiso.</p>
+
+      <h2 class="mt">Preguntas frecuentes</h2>
+      <div class="prosa">
+        {preguntas.map((p) => <details><summary>{p.q}</summary><p>{p.a}</p></details>)}
+      </div>
+
+      <h2 class="mt">Ven a contarnos tu idea en persona</h2>
+      <p>En nuestras dos tiendas de Bogotá puedes ver las telas y los diseños antes de personalizar tu pijama.</p>
+      <Tiendas compacto />
     </div>
   </section>
 </Base>
@@ -56,4 +72,7 @@ const opciones = [
   .pasos { display: grid; gap: .9rem; padding-left: 1.3rem; max-width: 760px; }
   .pasos li { padding-left: .3rem; }
   .pendiente-nota { margin-top: 1.4rem; }
+  details { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .7rem; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: .6rem 0 0; }
 </style>

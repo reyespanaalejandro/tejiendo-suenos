@@ -26,6 +26,11 @@ export interface Linea {
   descripcion: string;
   intro: string;
   portada: string | null; // foto; null = sin foto todavía
+  // Opcional: contenido extra para que la página responda mejor a lo que la gente busca
+  // en Google (y a las palabras clave de Google Ads que llegan a esta página).
+  destacados?: { titulo: string; texto: string; productos: string[]; tituloResto: string }; // grupo que va antes del resto
+  bloque?: { titulo: string; parrafos: string[] };
+  preguntas?: { q: string; a: string }[];
 }
 
 export const LINEAS: Linea[] = [
@@ -37,11 +42,23 @@ export const LINEAS: Linea[] = [
     portada: 'pijamas-familiares-tortugas-bogota',
   },
   {
-    slug: 'pijamas-navidenas', nombre: 'Navidad', titulo: 'Pijamas navideñas para vestir igual a toda la familia',
+    slug: 'pijamas-navidenas', nombre: 'Navidad', titulo: 'Pijamas navideñas familiares en Bogotá',
     seoTitle: 'Pijamas navideñas familiares en Bogotá | Tejiendo Sueños',
-    descripcion: 'Pijamas navideñas familiares de polialgodón, con diseños propios. Para la noche de las velitas, la novena y la foto de Navidad.',
-    intro: 'Para las velitas, la novena y la foto de Navidad. Estos son los diseños de este año, en todas las tallas: adultos $130.000 y niños $95.000 por persona.',
+    descripcion: 'Pijamas navideñas familiares de polialgodón, con diseños propios hechos en Bogotá. Adultos $130.000 y niños $95.000. Tiendas en Santafé y Bulevar Niza, y envíos.',
+    intro: 'Para las velitas, la novena y la foto de Navidad: la misma pijama navideña para mamá, papá, hijos y abuelos. Estos son los diseños de este año, en todas las tallas: adultos $130.000 y niños $95.000 por persona.',
     portada: 'pijama-navidena-familiar-reno-bufanda-vitrina',
+    bloque: {
+      titulo: 'Pijamas de Navidad hechas en nuestra fábrica de Bogotá',
+      parrafos: [
+        'Diseñamos y cosemos nuestras pijamas navideñas en Bogotá, con tela colombiana de polialgodón TEKS. Por eso no son de una sola puesta: siguen suaves y con la forma de siempre muchas navidades después.',
+        'Puedes verlas y medírtelas en nuestras tiendas del Centro Comercial Santafé y del Centro Comercial Bulevar Niza. Si no tienes tiempo de ir, en Bogotá te las llevamos a domicilio el mismo día o al día siguiente, y a toda Colombia las enviamos con pago contraentrega.',
+      ],
+    },
+    preguntas: [
+      { q: '¿Cuánto cuestan las pijamas navideñas familiares?', a: 'El precio es por persona: $130.000 en tallas de adulto (S a XL) y $95.000 en tallas de niño (2 a 16).' },
+      { q: '¿Dónde compro pijamas navideñas en Bogotá?', a: 'En nuestras tiendas del Centro Comercial Santafé (Calle 185) y del Centro Comercial Bulevar Niza (Calle 127 con Avenida Suba), o por WhatsApp con domicilio en Bogotá.' },
+      { q: '¿Me llegan antes de Navidad?', a: 'En Bogotá te llegan el mismo día o al día siguiente. Para otras ciudades, escríbenos por WhatsApp y te decimos el tiempo de envío a tu ciudad.' },
+    ],
   },
   {
     slug: 'pijamas-de-pareja', nombre: 'Pareja', titulo: 'Pijamas de pareja para estar iguales',
@@ -58,18 +75,44 @@ export const LINEAS: Linea[] = [
     portada: 'pijama-ejecutiva-mujer-cuadros-azules',
   },
   {
-    slug: 'pijamas-hombre', nombre: 'Caballero', titulo: 'Pijamas para hombre, cómodas y resistentes',
-    seoTitle: 'Pijamas para hombre de polialgodón | Tejiendo Sueños',
-    descripcion: 'Pijamas de caballero de polialgodón: náuticas, ranglan y familiares. Tallas S a XL.',
-    intro: 'Náuticas, ranglan y todos los diseños familiares. Tallas S, M, L y XL.',
+    slug: 'pijamas-hombre', nombre: 'Caballero', titulo: 'Pijamas para hombre y caballero, cómodas y resistentes',
+    seoTitle: 'Pijamas para hombre y caballero en Bogotá | Tejiendo Sueños',
+    descripcion: 'Pijamas para hombre y caballero de polialgodón: náuticas, ranglan y familiares. Tallas S a XL, $130.000. Hechas en Bogotá. Tiendas en Santafé y Bulevar Niza.',
+    intro: 'Pijamas de caballero de pantalón largo: náuticas, ranglan y todos los diseños familiares. Tallas S, M, L y XL, a $130.000.',
+    bloque: {
+      titulo: 'Una pijama de hombre que dura años',
+      parrafos: [
+        'Las hacemos en nuestra fábrica de Bogotá con tela colombiana de polialgodón TEKS: fresca y suave como el algodón, y resistente gracias al poliéster. No se estira ni se encoge con las lavadas.',
+        'Es un buen regalo para papá, el esposo o el abuelo. Y si quieren estar iguales, varios diseños vienen también para ella y para los niños.',
+      ],
+    },
     portada: 'pijama-nautica-hombre-azul',
   },
   {
-    slug: 'pijamas-ninos', nombre: 'Niños', titulo: 'Pijamas para niños que les quedan pequeñas antes de dañarse',
-    seoTitle: 'Pijamas para niños y niñas de polialgodón | Tejiendo Sueños',
-    descripcion: 'Pijamas infantiles de polialgodón con tintas sin plomo. Tallas 2 a 16. Hechas en Bogotá.',
-    intro: 'Tallas 2, 4, 6, 8, 10, 12, 14 y 16. Estampados con tintas sin plomo.',
+    slug: 'pijamas-ninos', nombre: 'Niños', titulo: 'Pijamas para niñas y niños, hechas en Bogotá',
+    seoTitle: 'Pijamas para niñas y niños en Bogotá | Tejiendo Sueños',
+    descripcion: 'Pijamas para niñas y niños de polialgodón, con tintas sin plomo. Tallas 2 a 16, desde $75.000. Hechas en nuestra fábrica de Bogotá. Tiendas en Santafé y Bulevar Niza.',
+    intro: 'Pijamas infantiles que les quedan pequeñas antes de dañarse. Tallas 2, 4, 6, 8, 10, 12, 14 y 16, estampadas con tintas sin plomo. Míralas aquí y cómpralas por WhatsApp o en nuestras tiendas de Bogotá.',
     portada: 'pijama-nina-arcoiris-fucsia',
+    destacados: {
+      titulo: 'Pijamas para niñas',
+      texto: 'Diseños de colores alegres para niñas de 2 a 16 años. Y si quiere estar igual a mamá, todos nuestros diseños familiares también vienen en tallas de niña.',
+      productos: ['infantil-arcoiris', 'infantil-caballito-de-mar'],
+      tituloResto: 'Pijamas para niños y niñas iguales a las de la familia',
+    },
+    bloque: {
+      titulo: 'Pijamas infantiles que aguantan juego, lavadora y crecimiento',
+      parrafos: [
+        'Las hacemos en nuestra fábrica de Bogotá con tela colombiana de polialgodón TEKS: suave como el algodón y resistente para el uso diario. No se estiran ni se encogen, así que la talla que compras es la que le queda.',
+        'Los estampados van con tintas sin plomo, pensadas para la piel de los niños. Las costuras tienen garantía de por vida.',
+        'Los diseños familiares vienen en tallas de niña y de niño ($95.000) y en tallas de adulto ($130.000), para que toda la familia salga igual en la foto.',
+      ],
+    },
+    preguntas: [
+      { q: '¿Qué tallas de pijama para niña y niño tienen?', a: 'Tallas 2, 4, 6, 8, 10, 12, 14 y 16. Si no sabes cuál escoger, mira la guía de tallas o escríbenos por WhatsApp con la edad y la estatura.' },
+      { q: '¿Cuánto cuesta una pijama para niña?', a: 'Desde $75.000. Las pijamas familiares en talla de niña o niño cuestan $95.000.' },
+      { q: '¿Dónde puedo ver las pijamas para niños en Bogotá?', a: 'En nuestras dos tiendas: Centro Comercial Santafé (Calle 185) y Centro Comercial Bulevar Niza (Calle 127 con Avenida Suba). También te las mandamos a domicilio en Bogotá o a toda Colombia.' },
+    ],
   },
   {
     slug: 'pijamas-divertidas', nombre: 'Divertidas', titulo: 'Pijamas divertidas y de superhéroes',
